@@ -9,7 +9,7 @@
 
 **We build open-source developer tooling for the Claude and agentic AI ecosystem.**
 
-*Founded by [Marcus Patman](https://github.com/marcuspat) — creator of [Turbo Flow](https://github.com/marcuspat/turbo-flow), a developer tool that is the rules layer for AI-written code, and [Turbo Rig](https://turbo-rig.com), the lab's DevOps tool for AI coding agents.*
+*Founded by [Marcus Patman](https://github.com/marcuspat) — creator of [Turbo Flow](https://github.com/marcuspat/turbo-flow), a developer tool that is the rules layer for AI-written code, and [Turbo Rig](https://github.com/adventurewave-labs/turbo-rig), the lab's DevOps tool for AI coding agents.*
 
 [![Website](https://img.shields.io/badge/Website-adventurewavelabs.space-2b2b2b?style=flat-square)](https://adventurewavelabs.space)
 [![LinkedIn](https://img.shields.io/badge/-LinkedIn-2b2b2b?style=flat-square&logo=linkedin&logoColor=0A66C2)](https://linkedin.com/in/marcuspatman)
@@ -30,16 +30,15 @@ Adventure Wave Labs (AWL) is the open-source lab behind [Turbo-Flow](https://git
   <img src="https://raw.githubusercontent.com/adventurewave-labs/.github/main/profile/turbo-rig-stack.svg" width="840" alt="Turbo Rig — a DevOps tool for AI coding agents: Triangle + Spine + Loop, builder, reviewer and reserve lanes on a constitution spine, inside the loop. Cross-model gate, fail-closed verdicts, merge stays human.">
 </p>
 
-Turbo Rig is a **DevOps tool for AI coding agents** — it runs coding agents the way production is already run: a cross-model review gate as the pipeline check, merges held by humans, secrets in the keychain, scheduled automations, and state in git. Not more agents, but the harness that governs them: **Triangle + Spine + Loop**. Swappable lanes (builder / reviewer / reserve) under one shared constitution, a review gate **cross-checked across model families** with fail-closed verdicts, worktree isolation for parallel writers, git-versioned cross-session memory — and the merge button always in human hands.
+[**Turbo Rig Kit**](https://github.com/adventurewave-labs/turbo-rig) is the public release of Turbo Rig, a DevOps tool for AI coding agents. It uses isolated Git worktrees, independent cross-model review, and a fail-closed gate. Humans control merges. The builder, reviewer, and reserve work under a shared constitution, with git-versioned memory and scheduled automations.
 
-| Tool | Stars | Lang | Purpose |
-|---|---|---|---|
-| [**turbo-rig**](https://github.com/marcuspat/turbo-rig) | — | Shell / Python | The full rig — a DevOps tool for AI coding agents: an eleven-law constitution, `review.sh` — the review gate with token accounting, `wt.sh` worktrees, `secret.sh` keychain, git-versioned `memory/`, scheduled automations, specs and runbooks. One command installs and wires it all. *Private repo — beta.* |
-| [**rust-utils**](https://github.com/marcuspat/turbo-rig/tree/main/rust-utils) | — | Rust | The rig's Rust edge tools — one binary per problem, the working bash cores untouched: `gate-run` (the push runs inside the verdict, so a pipe can never ship a REVISE), `strand` (read-only detector for commits stranded by early merges — merge-commit and squash aware), and `bead` (a SQLite bead queue with token-bound atomic claims and bounded retries). *In the private turbo-rig repo.* |
-| [**Turbo Brain v2**](https://github.com/adventurewave-labs/turbo-brain-v2) | — | Python / Shell | The rig's memory plane — an owned context vault: plain markdown in git, served read-only over MCP so a session starts with the context it needs instead of asking for it. Capture is a pure text PUT; schema lint, secret scan, client deny-list and agent-poison tripwires gate what enters, and budget-capped distill waves land as PRs under a protected main. *Private repo — v1.2.0.* |
-| [**turbo-rig.com**](https://turbo-rig.com) | — | — | The product page: the full methodology — why builder ≠ reviewer, the three execution planes (laptop / VPS / Codespaces), and the eight-station loop that ends in a human merge. |
-| [**Deep-dive**](https://turbo-rig-deep-dive.vercel.app) | — | — | Technical walkthrough with 11 SVG diagrams — triangle, spine, planes, and loop, section by section. |
-| [**Deep-dive 3D**](https://turbo-rig-deep-dive-3d.vercel.app) | — | — | The same architecture as an explorable 3D scene — the loop, the triangle, the gate, the data gravity well, the planes, and the automation ring. |
+| Repository | Stars | Forks | Latest release | Languages | Purpose |
+|---|---|---|---|---|---|
+| [**turbo-rig**](https://github.com/adventurewave-labs/turbo-rig) | [![Stars for turbo-rig](https://img.shields.io/github/stars/adventurewave-labs/turbo-rig?style=flat-square)](https://github.com/adventurewave-labs/turbo-rig) | [![Forks for turbo-rig](https://img.shields.io/github/forks/adventurewave-labs/turbo-rig?style=flat-square)](https://github.com/adventurewave-labs/turbo-rig/forks) | [![Latest release for turbo-rig](https://img.shields.io/github/v/release/adventurewave-labs/turbo-rig?style=flat-square)](https://github.com/adventurewave-labs/turbo-rig/releases/latest) | Shell / Python | The open-source kit for setting up isolated work, review gates, and session handoffs in your own repo. |
+| [**gate-run**](https://github.com/adventurewave-labs/gate-run) | [![Stars for gate-run](https://img.shields.io/github/stars/adventurewave-labs/gate-run?style=flat-square)](https://github.com/adventurewave-labs/gate-run) | [![Forks for gate-run](https://img.shields.io/github/forks/adventurewave-labs/gate-run?style=flat-square)](https://github.com/adventurewave-labs/gate-run/forks) | [![Latest release for gate-run](https://img.shields.io/github/v/release/adventurewave-labs/gate-run?style=flat-square)](https://github.com/adventurewave-labs/gate-run/releases/latest) | Rust | Ships `gate-run` to run a follow-up action only after a gate succeeds, and `strand` to detect commits left behind by an early merge. |
+| [**Turbo Brain v2**](https://github.com/adventurewave-labs/turbo-brain-v2) (private) | Private | Private | Private | Python / Shell | A Git-backed Markdown vault that serves project context over read-only MCP. |
+
+[Turbo Rig website](https://turbo-rig.com) · [Architecture deep dive](https://turbo-rig-deep-dive.vercel.app) · [Interactive 3D deep dive](https://turbo-rig-deep-dive-3d.vercel.app)
 
 ---
 
