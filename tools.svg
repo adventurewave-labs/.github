@@ -50,4 +50,5 @@
 <circle class="halo" cx="876" cy="34" r="8" fill="none" stroke="#ff9281" opacity=".3" style="animation-delay:0.84s"/>
 <circle cx="922" cy="34" r="5" fill="#ff9281"/>
 <circle class="halo" cx="922" cy="34" r="8" fill="none" stroke="#ff9281" opacity=".3" style="animation-delay:1.26s"/>
+<rect x="1" y="1" width="958" height="331" rx="17" fill="none" stroke="#475975" stroke-width="2"/>
 </svg>
