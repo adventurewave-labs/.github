@@ -2,7 +2,9 @@
 
 ![Adventure Wave Labs — Public repositories, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/overview.svg)
 
-Owned public repositories, excluding forks. Commits include all contributors on default branches over the last 90 days. [Data and daily refresh](https://github.com/adventurewave-labs/.github/blob/main/scripts/README.md).
+Every day, [GitHub Actions](https://github.com/adventurewave-labs/.github/blob/main/.github/workflows/profile.yml) runs [a Python script in this repository](https://github.com/adventurewave-labs/.github/blob/main/scripts/profile.py) that fetches public data from GitHub’s GraphQL API and generates every graphic on this page as an SVG.
+
+The [overview](https://github.com/adventurewave-labs/.github/blob/main/scripts/README.md) counts public repositories owned by @adventurewave-labs, excluding forks. Commit totals cover all contributors on default branches over the last 90 days.
 
 **We build open-source developer tooling for the Claude and agentic AI ecosystem.**
 
