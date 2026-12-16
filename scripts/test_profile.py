@@ -63,7 +63,19 @@ class ProfileTests(unittest.TestCase):
         self.assertNotRegex(readme.lower(), r"<\s*(?:img|picture|source|svg)\b|shields\.io")
         prefix = f"https://raw.githubusercontent.com/{p.PROFILE}/profile-graphics/"
         self.assertCountEqual(sources, [prefix + k + ".svg" for k in images])
-        for image in images.values():
+        for slug, image in images.items():
+            root = ET.fromstring(image)
+            ids = [node.get("id") for node in root.iter() if node.get("id")]
+            self.assertEqual(len(ids), len(set(ids)), slug)
+            self.assertIn("prefers-reduced-motion", image, slug)
+            if slug in p.DIAGRAMS and slug != "reviews":
+                moving = root.find('.//*[@class="moving"]')
+                still = root.find('.//*[@class="still"]')
+                self.assertTrue(any(e.tag.startswith(p.SVG + "animate") for e in moving.iter()))
+                self.assertFalse(any(e.tag.startswith(p.SVG + "animate") for e in still.iter()))
+                self.assertIn(p.PANELS[slug][1][0].split("/")[1], image)
+            else:
+                self.assertIn("@keyframes", image, slug)
             self.assertNotRegex(image, r"<(?:image|script|foreignObject)|href=|@import|url\([^#]")
 
 

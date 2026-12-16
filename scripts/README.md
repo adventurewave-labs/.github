@@ -1,5 +1,7 @@
 # Profile graphics
 
+Python combines the repository’s animated SVG illustrations with the live project tables. Motion is decorative. Counts and bar lengths stay fixed between refreshes. With reduced motion enabled, the illustrations and charts remain visible as still images.
+
 [The Python renderer](profile.py) reads GitHub GraphQL through the authenticated GitHub CLI. It uses only the Python standard library. From the repository root, run the offline tests and then render with live data.
 
 ```sh
