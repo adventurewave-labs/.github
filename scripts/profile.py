@@ -4,6 +4,7 @@ from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 from html import escape
 import json
+import os
 from math import sin, tau
 from pathlib import Path
 import subprocess
@@ -49,16 +50,15 @@ LANGUAGE = "Primary language"
 OTHER = "Other"
 OWNER = PROFILE.split("/")[0]
 QUERY = """
-query ($owner: String!, $since: GitTimestamp!, $cursor: String) {
+query ($owner: String!, $cursor: String) {
   repositoryOwner(login: $owner) {
     repositories(first: 40, after: $cursor, privacy: PUBLIC, isFork: false,
                  ownerAffiliations: [OWNER], orderBy: {field: NAME, direction: ASC}) {
       pageInfo { hasNextPage endCursor }
       nodes {
-        nameWithOwner visibility isFork stargazerCount forkCount
+        databaseId nameWithOwner visibility isFork stargazerCount forkCount
         primaryLanguage { name }
         latestRelease { tagName isDraft }
-        defaultBranchRef { target { ... on Commit { history(since: $since) { totalCount } } } }
       }
     }
   }
@@ -66,9 +66,23 @@ query ($owner: String!, $since: GitTimestamp!, $cursor: String) {
 """
 
 
-def repositories(owner, since):
+def snapshot(now):
+    """The public workflow has no access to private history."""
+    data = json.loads(os.environ["PROFILE_COMMITS_90D"])
+    stamp = datetime.strptime(data["as_of"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    if (set(data) != {"owner", "as_of", "total", "public"} or data["owner"] != OWNER
+            or not timedelta(0) <= now - stamp <= timedelta(hours=48)
+            or type(data["total"]) is not int or data["total"] < 0
+            or not isinstance(data["public"], dict) or not data["public"]
+            or any(not key.isdecimal() or type(n) is not int or n < 0
+                   for key, n in data["public"].items())):
+        raise ValueError("Invalid or stale commit snapshot")
+    return stamp.date(), data["total"], data["public"]
+
+
+def repositories(owner, counts):
     args = ["gh", "api", "graphql", "-f", "query=" + QUERY,
-            "-f", "owner=" + owner, "-f", "since=" + since]
+            "-f", "owner=" + owner]
     cursor = None
     while True:
         page = ["-f", "cursor=" + cursor] if cursor else []
@@ -81,8 +95,7 @@ def repositories(owner, since):
             if (repo["visibility"] != "PUBLIC" or repo["isFork"]
                     or key.split("/")[0] != owner):
                 raise ValueError("Unexpected repository scope")
-            ref = repo["defaultBranchRef"]
-            repo["commits"] = ref["target"]["history"]["totalCount"] if ref else 0
+            repo["commits"] = counts[str(repo["databaseId"])]
             yield key, repo
         if not data["pageInfo"]["hasNextPage"]:
             return
@@ -202,13 +215,13 @@ def project_nodes(count):
     return "\n".join(parts)
 
 
-def overview(repos, day):
+def overview(repos, day, total):
     art = [label(38, 43, f"@{OWNER}    /    {day} UTC", 18, ACCENT, 600),
            label(36, 105, "GitHub activity", 46, weight=700)]
     art.append(wave())
     art.append(rect(38, 150, 884, 1, "#303950"))
     counts = [len(repos)] + [sum(r[field] for r in repos)
-                            for field in ("stargazerCount", "forkCount", "commits")]
+                            for field in ("stargazerCount", "forkCount")] + [total]
     for i, (name, count) in enumerate(zip(METRICS, counts)):
         x = 38 + 228*i
         art.extend([label(x, 192, name, 21, "#c1cbe0"),
@@ -266,13 +279,13 @@ def panel(title, rows, slug=None):
 
 
 def generate(now):
-    since = (now - timedelta(days=90)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    day, total, counts = snapshot(now)
     owners = {key.split("/")[0] for _, keys in PANELS.values() for key in keys}
-    data = {k: r for owner in sorted(owners | {OWNER}) for k, r in repositories(owner, since)}
+    data = {k: r for owner in sorted(owners | {OWNER}) for k, r in repositories(owner, counts)}
     own = [r for k, r in data.items() if k.startswith(OWNER + "/")]
-    if not own:
-        raise ValueError("Empty profile")
-    images = {"overview": overview(own, now.date())}
+    if not own or total < sum(r["commits"] for r in own):
+        raise ValueError("Incomplete or inconsistent profile")
+    images = {"overview": overview(own, day, total)}
     for slug, (title, keys) in PANELS.items():
         images[slug] = panel(title, [data[k] for k in keys], slug)
     for image in images.values():

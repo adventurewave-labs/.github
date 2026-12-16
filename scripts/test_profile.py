@@ -10,7 +10,7 @@ import profile as p
 
 
 def response(name="example", more=False, **changes):
-    repo = dict(nameWithOwner=f"{p.OWNER}/{name}", visibility="PUBLIC", isFork=False,
+    repo = dict(databaseId=1, nameWithOwner=f"{p.OWNER}/{name}", visibility="PUBLIC", isFork=False,
                 primaryLanguage=None, defaultBranchRef=None, latestRelease=None,
                 stargazerCount=2, forkCount=0)
     repo.update(changes)
@@ -35,12 +35,28 @@ RECORDINGS = [
 class ProfileTests(unittest.TestCase):
     @patch("subprocess.check_output")
     def test_pagination_and_empty_repo(self, gh):
-        gh.side_effect = [response(more=True), response("second", defaultBranchRef={
-            "target": {"history": {"totalCount": 7}}})]
-        rows = dict(p.repositories(p.OWNER, "start"))
+        gh.side_effect = [response(more=True), response("second", databaseId=2)]
+        rows = dict(p.repositories(p.OWNER, {"1": 0, "2": 7}))
         self.assertEqual([r["commits"] for r in rows.values()], [0, 7])
         self.assertIn("cursor=next", gh.call_args.args[0])
-        self.assertIn("since=start", gh.call_args.args[0])
+        gh.side_effect = [response(databaseId=9)]
+        with self.assertRaises(KeyError):
+            list(p.repositories(p.OWNER, {"1": 0}))
+
+    def test_snapshot_contract(self):
+        now = datetime(2026, 1, 1, tzinfo=timezone.utc)
+        good = dict(as_of="2026-01-01T00:00:00Z", owner=p.OWNER, total=42, public={"1": 3})
+        with patch.dict(p.os.environ, {}, clear=True):
+            with self.assertRaises(KeyError):
+                p.snapshot(now)
+            p.os.environ["PROFILE_COMMITS_90D"] = json.dumps(good)
+            self.assertEqual(p.snapshot(now), (now.date(), 42, {"1": 3}))
+            for change in [dict(owner="other"), dict(total=-1), dict(total=True),
+                           dict(as_of="2025-12-29T00:00:00Z"), dict(as_of="2026-01-02T00:00:00Z"),
+                           dict(public={"1": -1}), dict(public={"project": 3}), dict(private={})]:
+                p.os.environ["PROFILE_COMMITS_90D"] = json.dumps(dict(good, **change))
+                with self.assertRaises(ValueError):
+                    p.snapshot(now)
 
     @patch("subprocess.check_output")
     def test_no_partial_or_unexpected_data(self, gh):
@@ -48,12 +64,12 @@ class ProfileTests(unittest.TestCase):
                         response(nameWithOwner="other/project"), '{"errors":["fail"]}'):
             gh.return_value = invalid
             with self.assertRaises((ValueError, RuntimeError)):
-                list(p.repositories(p.OWNER, "start"))
+                list(p.repositories(p.OWNER, {"1": 0}))
 
     @patch("subprocess.check_output")
     def test_escape_and_missing_release(self, gh):
         gh.return_value = response(latestRelease={"tagName": "<x>&", "isDraft": False})
-        row = next(p.repositories(p.OWNER, "start"))[1]
+        row = next(p.repositories(p.OWNER, {"1": 0}))[1]
         chart = p.panel("A & B", [row, dict(row, latestRelease=None)])
         ET.fromstring(chart)
         self.assertIn("&lt;x&gt;&amp;", chart)
@@ -63,20 +79,23 @@ class ProfileTests(unittest.TestCase):
 
     def test_all_embeds_are_generated_or_recorded_demos(self):
         keys = {key for _, projects in p.PANELS.values() for key in projects}
-        def mock_repos(owner, since):
+        def mock_repos(owner, counts):
             for key in keys | {p.PROFILE}:
                 if key.startswith(owner + "/"):
                     yield key, dict(nameWithOwner=key, stargazerCount=1, forkCount=0,
                                     commits=0, latestRelease=None, primaryLanguage=None)
-        with patch.object(p, "repositories", mock_repos):
+        day = datetime(2026, 1, 1, tzinfo=timezone.utc).date()
+        with patch.object(p, "repositories", mock_repos), patch.object(
+                p, "snapshot", return_value=(day, 1234, {})):
             images = p.generate(datetime(2026, 1, 1, tzinfo=timezone.utc))
+        self.assertIn(">1,234</text>", images["overview"])
         path = "profile/README.md" if p.PROFILE.endswith("/.github") else "README.md"
         readme = Path(path).read_text(encoding="utf-8")
         sources = re.findall(r"!\[[^\]]+\]\(([^)]+)\)", readme)
         self.assertEqual(readme.count("!["), len(sources))
         self.assertNotRegex(readme.lower(), r"<\s*(?:img|picture|source|svg)\b|shields\.io")
         prefix = f"https://raw.githubusercontent.com/{p.PROFILE}/profile-graphics/"
-        generated = [prefix + k + ".svg?v=3" for k in images]
+        generated = [prefix + k + ".svg?v=4" for k in images]
         demos = ["https://raw.githubusercontent.com/" + path for path in RECORDINGS]
         self.assertCountEqual(sources, generated + demos)
         self.assertIn("@keyframes tide", images["overview"])

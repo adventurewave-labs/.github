@@ -1,10 +1,10 @@
 <div align="center">
 
-![Adventure Wave Labs — Public repositories, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/overview.svg?v=3)
+![Adventure Wave Labs — Public repositories, stars, forks and filtered public and private commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/overview.svg?v=4)
 
-Every day, [GitHub Actions](https://github.com/adventurewave-labs/.github/blob/main/.github/workflows/profile.yml) runs [a Python script in this repository](https://github.com/adventurewave-labs/.github/blob/main/scripts/profile.py) that fetches public data from GitHub’s GraphQL API and builds the animated SVGs. The embedded demos are recordings of actual runs.
+Every day, [GitHub Actions](https://github.com/adventurewave-labs/.github/blob/main/.github/workflows/profile.yml) runs [a Python script in this repository](https://github.com/adventurewave-labs/.github/blob/main/scripts/profile.py) that combines public GitHub data with filtered commit counts to build the animated charts. The embedded demos are recordings of actual runs.
 
-The [overview](https://github.com/adventurewave-labs/.github/blob/main/scripts/README.md) counts public repositories owned by @adventurewave-labs, excluding forks. Commit totals cover all contributors on default branches over the last 90 days.
+The [overview](https://github.com/adventurewave-labs/.github/blob/main/scripts/README.md) shows **90 days of commits** from all contributors on the default branches of @adventurewave-labs’s public and private repositories. We exclude forks, known bots and recurring automated updates. All other metrics and project rows cover public repositories only.
 
 **We build open-source developer tooling for the Claude and agentic AI ecosystem.**
 
@@ -22,7 +22,7 @@ Adventure Wave Labs (AWL) is the open-source lab behind [Turbo-Flow](https://git
 
 ## The Turbo Rig Stack — A DevOps Tool for AI Coding Agents
 
-![Turbo Rig — animated review loop and GitHub releases, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/rig.svg?v=3)
+![Turbo Rig — animated review loop and GitHub releases, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/rig.svg?v=4)
 
 [Turbo Rig architecture diagram](https://github.com/adventurewave-labs/.github/blob/main/profile/turbo-rig-stack.svg)
 
@@ -40,7 +40,7 @@ Adventure Wave Labs (AWL) is the open-source lab behind [Turbo-Flow](https://git
 
 ## The Turbo-Flow Stack — A Developer Tool for AI-Written Code (v5)
 
-![Turbo Flow — animated review workflow and GitHub releases, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/flow.svg?v=3)
+![Turbo Flow — animated review workflow and GitHub releases, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/flow.svg?v=4)
 
 [Turbo Flow architecture diagram](https://github.com/adventurewave-labs/.github/blob/main/profile/turbo-flow-stack.svg)
 
@@ -68,7 +68,7 @@ Adventure Wave Labs (AWL) is the open-source lab behind [Turbo-Flow](https://git
 
 Autonomous agents, reliability tooling, and infrastructure posture scanning. These projects sit between your CI/CD pipeline and your fleet — they watch, diagnose, heal routine failures, and gate deployments on cluster posture without human intervention.
 
-![DevOps — Releases, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/ops.svg?v=3)
+![DevOps — Releases, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/ops.svg?v=4)
 
 ![Watch ansible-heal-agent repair three failures](https://raw.githubusercontent.com/adventurewave-labs/ansible-heal-agent/main/docs/demo.svg)
 
@@ -85,7 +85,7 @@ Autonomous agents, reliability tooling, and infrastructure posture scanning. The
 
 CLIs and engines that plug into the agentic workflow — an agentic loop runner, a CI secret scanner, a code-intelligence engine, and a pre-deploy test harness.
 
-![Developer tooling — Releases, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/tools.svg?v=3)
+![Developer tooling — Releases, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/tools.svg?v=4)
 
 | Repo | Lang | What it does |
 |---|---|---|
@@ -108,7 +108,7 @@ CLIs and engines that plug into the agentic workflow — an agentic loop runner,
 
 Experiments, proofs of concept, and agentic demos.
 
-![Lab projects — Releases, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/lab.svg?v=3)
+![Lab projects — Releases, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/lab.svg?v=4)
 
 | Repo | What it explores |
 |---|---|
