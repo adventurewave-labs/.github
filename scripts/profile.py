@@ -1,9 +1,10 @@
 """Generate self-contained profile SVGs from public GitHub GraphQL data."""
 from collections import Counter
+from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 from html import escape
 import json
-from math import sin
+from math import sin, tau
 from pathlib import Path
 import subprocess
 import xml.etree.ElementTree as ET
@@ -116,14 +117,93 @@ def brief(value, limit):
     return value if len(value) <= limit else value[:limit-1] + "…"
 
 
+ART_DIR = Path(__file__).resolve().parents[1] / "profile"
+DIAGRAMS = {
+    "rig": "turbo-rig-stack.svg",
+    "flow": "turbo-flow-stack.svg",
+}
+SVG = "{http://www.w3.org/2000/svg}"
+ET.register_namespace("", SVG[1:-1])
+
+
+def diagram(filename):
+    """Fit one of our local illustrations above its live data table."""
+    root = ET.parse(ART_DIR / filename).getroot()
+    width, height = int(root.get("width")), int(root.get("height"))
+    h = round(height * 936 / width)
+    root.attrib.update(x="12", y="12", width="936", height=str(h))
+    palette = {"#22d3ee": ACCENT, "#6e7681": "#a9b7ce", "#8b949e": "#b4bfd3"}
+    for node in root.iter():
+        if node.tag == SVG + "text" and node.get("letter-spacing") == "3":
+            node.set("letter-spacing", "1.5")
+        for attr in ("fill", "stroke", "stop-color"):
+            if node.get(attr) in palette:
+                node.set(attr, palette[node.get(attr)])
+    # SMIL animations cannot be paused with CSS animation-play-state. Share the
+    # definitions and select a still copy of the drawing for reduced motion.
+    if any(e.tag.startswith(SVG + "animate") for e in root.iter()):
+        moving = ET.Element("g", {"class": "moving"})
+        for child in list(root):
+            if child.tag not in (SVG + "defs", SVG + "title", SVG + "desc"):
+                root.remove(child)
+                moving.append(child)
+        still = deepcopy(moving)
+        still.set("class", "still")
+        for parent in still.iter():
+            parent.attrib.pop("id", None)
+            for child in list(parent):
+                if child.tag.startswith(SVG + "animate"):
+                    if child.tag == SVG + "animateMotion":
+                        parent.set("visibility", "hidden")
+                    parent.remove(child)
+        style = ET.SubElement(root, "style")
+        style.text = (".still{display:none} @media (prefers-reduced-motion:reduce){"
+                      ".moving{display:none} .still{display:inline}}")
+        root.extend([moving, still])
+    return ET.tostring(root, encoding="unicode"), h + 12
+
+
+def wave():
+    # Two identical periods scroll through a one-period viewport.
+    lines = [
+        '<svg x="600" y="12" width="360" height="136" overflow="hidden">',
+        '<defs><linearGradient id="fade"><stop stop-color="#0b1121"/>'
+        '<stop offset="1" stop-color="#0b1121" stop-opacity="0"/></linearGradient></defs>',
+        '<style>@media (prefers-reduced-motion:no-preference){'
+        '.wave{animation:tide 9s linear infinite}}'
+        '@keyframes tide{to{transform:translateX(-360px)}}</style>',
+        '<g class="wave" fill="none" stroke="url(#ink)">'
+    ]
+    for i in range(21):
+        points = " ".join(f"{x},{52 + sin(tau * (x % 360) / 360 + i/14)*32 + i*1.45:.1f}"
+                          for x in range(0, 721, 8))
+        lines.append(f'<polyline points="{points}"/>')
+    return "\n".join([*lines, "</g>", rect(0, 0, 52, 136, "url(#fade)"), "</svg>"])
+
+
+def project_nodes(count):
+    """One node per featured repository, independent of commit bar lengths."""
+    start = 922 - 46*(count - 1)
+    parts = [
+        '<style>@media (prefers-reduced-motion:no-preference){'
+        '.halo{animation:ripple 3.6s ease-out infinite}}'
+        '@keyframes ripple{0%{opacity:.8;r:5px} 55%,100%{opacity:0;r:16px}}</style>',
+        f'<path d="M{start} 34H922" stroke="{SECONDARY}" stroke-width="2"/>'
+    ]
+    for i in range(count):
+        x = start + i*46
+        parts.extend([
+            f'<circle cx="{x}" cy="34" r="5" fill="{ACCENT}"/>',
+            f'<circle class="halo" cx="{x}" cy="34" r="8" fill="none" stroke="{ACCENT}" '
+            f'opacity=".3" style="animation-delay:{i*.42:.2f}s"/>'
+        ])
+    return "\n".join(parts)
+
+
 def overview(repos, day):
     art = [label(38, 43, f"@{OWNER}    /    {day} UTC", 18, ACCENT, 600),
            label(36, 105, NAME, 46, weight=700)]
-    # A decorative wireframe inside the masthead. Data bars below are linear.
-    for i in range(21):
-        points = " ".join(f"{600+x},{74+sin(x/53+i/14)*32+i*1.45:.1f}"
-                          for x in range(0, 361, 10))
-        art.append(f'<polyline fill="none" stroke="url(#ink)" points="{points}"/>')
+    art.append(wave())
     art.append(rect(38, 150, 884, 1, "#303950"))
     counts = [len(repos)] + [sum(r[field] for r in repos)
                             for field in ("stargazerCount", "forkCount", "commits")]
@@ -150,7 +230,7 @@ def overview(repos, day):
     return svg(NAME, 388, art)
 
 
-def panel(title, rows):
+def panel(title, rows, slug=None):
     art = [label(34, 44, title, 28, weight=700),
            label(926, 86, COLUMNS[-1], 18, ACCENT, 600, "end")]
     for i, (x, name) in enumerate(zip((34, 402, 637, 718), COLUMNS)):
@@ -170,7 +250,14 @@ def panel(title, rows):
                     rect(752, y-13, 111, 10, "#273248", 5),
                     rect(752, y-13, 111*n/maximum, 10, "url(#ink)", 5),
                     label(926, y, n, anchor="end")])
-    return svg(title, 117 + 54*len(rows), art)
+    height = 117 + 54*len(rows)
+    if slug in DIAGRAMS:
+        scene, offset = diagram(DIAGRAMS[slug])
+        art = [scene, f'<g transform="translate(0 {offset})">', *art, "</g>"]
+        height += offset
+    else:
+        art.append(project_nodes(len(rows)))
+    return svg(title, height, art)
 
 
 def generate(now):
@@ -182,7 +269,7 @@ def generate(now):
         raise ValueError("Empty profile")
     images = {"overview": overview(own, now.date())}
     for slug, (title, keys) in PANELS.items():
-        images[slug] = panel(title, [data[k] for k in keys])
+        images[slug] = panel(title, [data[k] for k in keys], slug)
     for image in images.values():
         ET.fromstring(image)
     return images

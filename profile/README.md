@@ -22,7 +22,7 @@ Adventure Wave Labs (AWL) is the open-source lab behind [Turbo-Flow](https://git
 
 ## The Turbo Rig Stack — A DevOps Tool for AI Coding Agents
 
-![Turbo Rig — Releases, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/rig.svg)
+![Turbo Rig — animated review loop and GitHub releases, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/rig.svg)
 
 [Turbo Rig architecture diagram](https://github.com/adventurewave-labs/.github/blob/main/profile/turbo-rig-stack.svg)
 
@@ -40,7 +40,7 @@ Adventure Wave Labs (AWL) is the open-source lab behind [Turbo-Flow](https://git
 
 ## The Turbo-Flow Stack — A Developer Tool for AI-Written Code (v5)
 
-![Turbo Flow — Releases, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/flow.svg)
+![Turbo Flow — animated review workflow and GitHub releases, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/flow.svg)
 
 [Turbo Flow architecture diagram](https://github.com/adventurewave-labs/.github/blob/main/profile/turbo-flow-stack.svg)
 
