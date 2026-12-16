@@ -1,8 +1,8 @@
 <div align="center">
 
-![Adventure Wave Labs — Public repositories, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/overview.svg)
+![Adventure Wave Labs — Public repositories, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/overview.svg?v=3)
 
-Every day, [GitHub Actions](https://github.com/adventurewave-labs/.github/blob/main/.github/workflows/profile.yml) runs [a Python script in this repository](https://github.com/adventurewave-labs/.github/blob/main/scripts/profile.py) that fetches public data from GitHub’s GraphQL API and generates every graphic on this page as an SVG.
+Every day, [GitHub Actions](https://github.com/adventurewave-labs/.github/blob/main/.github/workflows/profile.yml) runs [a Python script in this repository](https://github.com/adventurewave-labs/.github/blob/main/scripts/profile.py) that fetches public data from GitHub’s GraphQL API and builds the animated SVGs. The embedded demos are recordings of actual runs.
 
 The [overview](https://github.com/adventurewave-labs/.github/blob/main/scripts/README.md) counts public repositories owned by @adventurewave-labs, excluding forks. Commit totals cover all contributors on default branches over the last 90 days.
 
@@ -22,7 +22,7 @@ Adventure Wave Labs (AWL) is the open-source lab behind [Turbo-Flow](https://git
 
 ## The Turbo Rig Stack — A DevOps Tool for AI Coding Agents
 
-![Turbo Rig — animated review loop and GitHub releases, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/rig.svg)
+![Turbo Rig — animated review loop and GitHub releases, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/rig.svg?v=3)
 
 [Turbo Rig architecture diagram](https://github.com/adventurewave-labs/.github/blob/main/profile/turbo-rig-stack.svg)
 
@@ -40,7 +40,7 @@ Adventure Wave Labs (AWL) is the open-source lab behind [Turbo-Flow](https://git
 
 ## The Turbo-Flow Stack — A Developer Tool for AI-Written Code (v5)
 
-![Turbo Flow — animated review workflow and GitHub releases, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/flow.svg)
+![Turbo Flow — animated review workflow and GitHub releases, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/flow.svg?v=3)
 
 [Turbo Flow architecture diagram](https://github.com/adventurewave-labs/.github/blob/main/profile/turbo-flow-stack.svg)
 
@@ -54,7 +54,11 @@ Adventure Wave Labs (AWL) is the open-source lab behind [Turbo-Flow](https://git
 
 ### In motion
 
-[Turbo Flow installation](https://raw.githubusercontent.com/marcuspat/marcuspat/main/demos/turbo-flow-demo.gif) · [Wizard walkthrough](https://raw.githubusercontent.com/marcuspat/marcuspat/main/demos/turbo-flow-wizard-demo.gif) · [Loopgen dry run](https://raw.githubusercontent.com/adventurewave-labs/loopgen-rs/main/demo.gif)
+| ![Turbo Flow installation](https://raw.githubusercontent.com/marcuspat/marcuspat/main/demos/turbo-flow-demo.gif) | ![Wizard walkthrough](https://raw.githubusercontent.com/marcuspat/marcuspat/main/demos/turbo-flow-wizard-demo.gif) |
+|:---:|:---:|
+| [Turbo Flow installation](https://raw.githubusercontent.com/marcuspat/marcuspat/main/demos/turbo-flow-demo.gif) | [Wizard walkthrough](https://raw.githubusercontent.com/marcuspat/marcuspat/main/demos/turbo-flow-wizard-demo.gif) |
+
+![Loopgen dry run](https://raw.githubusercontent.com/adventurewave-labs/loopgen-rs/main/demo.gif)
 
 ---
 
@@ -64,9 +68,9 @@ Adventure Wave Labs (AWL) is the open-source lab behind [Turbo-Flow](https://git
 
 Autonomous agents, reliability tooling, and infrastructure posture scanning. These projects sit between your CI/CD pipeline and your fleet — they watch, diagnose, heal routine failures, and gate deployments on cluster posture without human intervention.
 
-![DevOps — Releases, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/ops.svg)
+![DevOps — Releases, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/ops.svg?v=3)
 
-[Watch ansible-heal-agent repair three failures](https://raw.githubusercontent.com/adventurewave-labs/ansible-heal-agent/main/docs/demo.svg)
+![Watch ansible-heal-agent repair three failures](https://raw.githubusercontent.com/adventurewave-labs/ansible-heal-agent/main/docs/demo.svg)
 
 | Repo | Lang | What it does |
 |---|---|---|
@@ -75,13 +79,13 @@ Autonomous agents, reliability tooling, and infrastructure posture scanning. The
 
 #### In motion
 
-[Watch noip-scanner inspect a Kubernetes cluster](https://raw.githubusercontent.com/adventurewave-labs/noip-scanner/main/docs/demo.gif)
+![Watch noip-scanner inspect a Kubernetes cluster](https://raw.githubusercontent.com/adventurewave-labs/noip-scanner/main/docs/demo.gif)
 
 ### Developer Tooling
 
 CLIs and engines that plug into the agentic workflow — an agentic loop runner, a CI secret scanner, a code-intelligence engine, and a pre-deploy test harness.
 
-![Developer tooling — Releases, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/tools.svg)
+![Developer tooling — Releases, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/tools.svg?v=3)
 
 | Repo | Lang | What it does |
 |---|---|---|
@@ -92,13 +96,19 @@ CLIs and engines that plug into the agentic workflow — an agentic loop runner,
 
 #### In motion
 
-[Loopgen](https://raw.githubusercontent.com/adventurewave-labs/loopgen-rs/main/demo.gif) · [Codescope](https://raw.githubusercontent.com/adventurewave-labs/codescope/main/demo.gif) · [Secret Scan](https://raw.githubusercontent.com/adventurewave-labs/secret-scan/main/docs/secretscan-demo.gif) · [Preflight integration tester](https://raw.githubusercontent.com/adventurewave-labs/preflight-integration-tester/main/demo.gif)
+| ![Loopgen](https://raw.githubusercontent.com/adventurewave-labs/loopgen-rs/main/demo.gif) | ![Codescope](https://raw.githubusercontent.com/adventurewave-labs/codescope/main/demo.gif) |
+|:---:|:---:|
+| [Loopgen](https://raw.githubusercontent.com/adventurewave-labs/loopgen-rs/main/demo.gif) | [Codescope](https://raw.githubusercontent.com/adventurewave-labs/codescope/main/demo.gif) |
+
+| ![Secret Scan](https://raw.githubusercontent.com/adventurewave-labs/secret-scan/main/docs/secretscan-demo.gif) | ![Preflight integration tester](https://raw.githubusercontent.com/adventurewave-labs/preflight-integration-tester/main/demo.gif) |
+|:---:|:---:|
+| [Secret Scan](https://raw.githubusercontent.com/adventurewave-labs/secret-scan/main/docs/secretscan-demo.gif) | [Preflight integration tester](https://raw.githubusercontent.com/adventurewave-labs/preflight-integration-tester/main/demo.gif) |
 
 ### Lab / Demos
 
 Experiments, proofs of concept, and agentic demos.
 
-![Lab projects — Releases, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/lab.svg)
+![Lab projects — Releases, stars, forks and commits over 90 days](https://raw.githubusercontent.com/adventurewave-labs/.github/profile-graphics/lab.svg?v=3)
 
 | Repo | What it explores |
 |---|---|
