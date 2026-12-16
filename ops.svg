@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="225" viewBox="0 0 960 225" role="img" font-family="Arial, sans-serif">
+<title>DevOps</title>
+<defs><linearGradient id="ink"><stop stop-color="#e948a0"/><stop offset="1" stop-color="#ff9281"/></linearGradient></defs>
+<rect x="0" y="0" width="960.00" height="225" rx="18" fill="#0b1121"/>
+<text x="34" y="44" font-size="28" fill="#f6f8ff" font-weight="700" text-anchor="start">DevOps</text>
+<text x="926" y="86" font-size="18" fill="#ff9281" font-weight="600" text-anchor="end">Commits · 90d</text>
+<text x="34" y="86" font-size="18" fill="#c1cbe0" font-weight="500" text-anchor="start">Project</text>
+<text x="402" y="86" font-size="18" fill="#c1cbe0" font-weight="500" text-anchor="start">Release</text>
+<text x="637" y="86" font-size="18" fill="#c1cbe0" font-weight="500" text-anchor="end">Stars</text>
+<text x="718" y="86" font-size="18" fill="#c1cbe0" font-weight="500" text-anchor="end">Forks</text>
+<rect x="34" y="101" width="892.00" height="1" rx="0" fill="#293349"/>
+<text x="34" y="136" font-size="20" fill="#f6f8ff" font-weight="600" text-anchor="start">ansible-heal-agent</text>
+<text x="402" y="136" font-size="19" fill="#ff9281" font-weight="500" text-anchor="start">v0.3.0</text>
+<text x="637" y="136" font-size="20" fill="#f6f8ff" font-weight="500" text-anchor="end">0</text>
+<text x="718" y="136" font-size="20" fill="#f6f8ff" font-weight="500" text-anchor="end">0</text>
+<rect x="752" y="123" width="111.00" height="10" rx="5" fill="#273248"/>
+<rect x="752" y="123" width="59.77" height="10" rx="5" fill="url(#ink)"/>
+<text x="926" y="136" font-size="20" fill="#f6f8ff" font-weight="500" text-anchor="end">35</text>
+<rect x="34" y="155" width="892.00" height="1" rx="0" fill="#293349"/>
+<text x="34" y="190" font-size="20" fill="#f6f8ff" font-weight="600" text-anchor="start">noip-scanner</text>
+<text x="402" y="190" font-size="19" fill="#ff9281" font-weight="500" text-anchor="start">0.3.0</text>
+<text x="637" y="190" font-size="20" fill="#f6f8ff" font-weight="500" text-anchor="end">0</text>
+<text x="718" y="190" font-size="20" fill="#f6f8ff" font-weight="500" text-anchor="end">0</text>
+<rect x="752" y="177" width="111.00" height="10" rx="5" fill="#273248"/>
+<rect x="752" y="177" width="111.00" height="10" rx="5" fill="url(#ink)"/>
+<text x="926" y="190" font-size="20" fill="#f6f8ff" font-weight="500" text-anchor="end">65</text>
+</svg>
