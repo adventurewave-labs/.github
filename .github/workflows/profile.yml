@@ -1,0 +1,61 @@
+name: Refresh profile graphics
+on:
+  pull_request:
+  schedule:
+    - cron: '13 9 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/**', '.github/workflows/profile.yml', 'README.md', 'profile/README.md']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-graphics-${{ github.event.pull_request.number || 'publish' }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: python3 -B scripts/test_profile.py
+      - run: python3 scripts/profile.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+  refresh:
+    permissions:
+      contents: write
+    if: github.repository == 'adventurewave-labs/.github' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: python3 -B scripts/test_profile.py
+      - name: Render public GitHub data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/profile.py
+      - name: Publish SVGs only
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref=refs/heads/profile-graphics
+          git add -f -- generated/*.svg
+          tree=$(git write-tree --prefix=generated/)
+          parent=()
+          existing=$(git ls-remote --heads origin "$ref")
+          if [[ -n "$existing" ]]; then
+            git fetch --depth=1 origin "$ref"
+            [[ "$tree" != "$(git rev-parse FETCH_HEAD^{tree})" ]] || exit 0
+            parent=(-p FETCH_HEAD)
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m "Refresh profile graphics from $GITHUB_SHA")
+          git push origin "$commit:$ref"
