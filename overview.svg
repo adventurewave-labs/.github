@@ -33,18 +33,18 @@
 <text x="494" y="192" font-size="21" fill="#c1cbe0" font-weight="500" text-anchor="start">Forks</text>
 <text x="494" y="244" font-size="43" fill="#ff9281" font-weight="700" text-anchor="start">20</text>
 <text x="722" y="192" font-size="21" fill="#c1cbe0" font-weight="500" text-anchor="start">Commits · 90d</text>
-<text x="722" y="244" font-size="43" fill="#ff9281" font-weight="700" text-anchor="start">1,099</text>
+<text x="722" y="244" font-size="43" fill="#ff9281" font-weight="700" text-anchor="start">1,104</text>
 <text x="38" y="294" font-size="18" fill="#c1cbe0" font-weight="500" text-anchor="start">Primary language</text>
-<rect x="38" y="311" width="258.73" height="9" rx="0" fill="#ff9281"/>
+<rect x="38" y="311" width="280.29" height="9" rx="0" fill="#ff9281"/>
 <rect x="38" y="346" width="12.00" height="12" rx="3" fill="#ff9281"/>
-<text x="59" y="358" font-size="18" fill="#f6f8ff" font-weight="500" text-anchor="start">Python  12</text>
-<rect x="296.73" y="311" width="107.80" height="9" rx="0" fill="#e948a0"/>
+<text x="59" y="358" font-size="18" fill="#f6f8ff" font-weight="500" text-anchor="start">Python  13</text>
+<rect x="318.29" y="311" width="107.80" height="9" rx="0" fill="#e948a0"/>
 <rect x="260" y="346" width="12.00" height="12" rx="3" fill="#e948a0"/>
 <text x="281" y="358" font-size="18" fill="#f6f8ff" font-weight="500" text-anchor="start">HTML  5</text>
-<rect x="404.54" y="311" width="107.80" height="9" rx="0" fill="#f6c85a"/>
+<rect x="426.1" y="311" width="107.80" height="9" rx="0" fill="#f6c85a"/>
 <rect x="482" y="346" width="12.00" height="12" rx="3" fill="#f6c85a"/>
 <text x="503" y="358" font-size="18" fill="#f6f8ff" font-weight="500" text-anchor="start">JavaScript  5</text>
-<rect x="512.34" y="311" width="409.66" height="9" rx="0" fill="#9ba8c8"/>
+<rect x="533.9" y="311" width="388.10" height="9" rx="0" fill="#9ba8c8"/>
 <rect x="704" y="346" width="12.00" height="12" rx="3" fill="#9ba8c8"/>
-<text x="725" y="358" font-size="18" fill="#f6f8ff" font-weight="500" text-anchor="start">Other  19</text>
+<text x="725" y="358" font-size="18" fill="#f6f8ff" font-weight="500" text-anchor="start">Other  18</text>
 </svg>
