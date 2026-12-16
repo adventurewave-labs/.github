@@ -56,4 +56,18 @@
 <rect x="752" y="393" width="111.00" height="10" rx="5" fill="#273248"/>
 <rect x="752" y="393" width="20.81" height="10" rx="5" fill="url(#ink)"/>
 <text x="926" y="406" font-size="20" fill="#f6f8ff" font-weight="500" text-anchor="end">3</text>
+<style>@media (prefers-reduced-motion:no-preference){.halo{animation:ripple 3.6s ease-out infinite}}@keyframes ripple{0%{opacity:.8;r:5px} 55%,100%{opacity:0;r:16px}}</style>
+<path d="M692 34H922" stroke="#e948a0" stroke-width="2"/>
+<circle cx="692" cy="34" r="5" fill="#ff9281"/>
+<circle class="halo" cx="692" cy="34" r="8" fill="none" stroke="#ff9281" opacity=".3" style="animation-delay:0.00s"/>
+<circle cx="738" cy="34" r="5" fill="#ff9281"/>
+<circle class="halo" cx="738" cy="34" r="8" fill="none" stroke="#ff9281" opacity=".3" style="animation-delay:0.42s"/>
+<circle cx="784" cy="34" r="5" fill="#ff9281"/>
+<circle class="halo" cx="784" cy="34" r="8" fill="none" stroke="#ff9281" opacity=".3" style="animation-delay:0.84s"/>
+<circle cx="830" cy="34" r="5" fill="#ff9281"/>
+<circle class="halo" cx="830" cy="34" r="8" fill="none" stroke="#ff9281" opacity=".3" style="animation-delay:1.26s"/>
+<circle cx="876" cy="34" r="5" fill="#ff9281"/>
+<circle class="halo" cx="876" cy="34" r="8" fill="none" stroke="#ff9281" opacity=".3" style="animation-delay:1.68s"/>
+<circle cx="922" cy="34" r="5" fill="#ff9281"/>
+<circle class="halo" cx="922" cy="34" r="8" fill="none" stroke="#ff9281" opacity=".3" style="animation-delay:2.10s"/>
 </svg>
