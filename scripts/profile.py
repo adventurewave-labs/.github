@@ -109,7 +109,9 @@ def svg(title, height, elements):
         '<defs><linearGradient id="ink">'
         f'<stop stop-color="{SECONDARY}"/><stop offset="1" stop-color="{ACCENT}"/>'
         '</linearGradient></defs>',
-        rect(0, 0, 960, height, "#0b1121", 18), *elements, "</svg>", ""
+        rect(0, 0, 960, height, "#0b1121", 18), *elements,
+        f'<rect x="1" y="1" width="958" height="{height-2}" rx="17" '
+        'fill="none" stroke="#475975" stroke-width="2"/>', "</svg>", ""
     ])
 
 
@@ -202,7 +204,7 @@ def project_nodes(count):
 
 def overview(repos, day):
     art = [label(38, 43, f"@{OWNER}    /    {day} UTC", 18, ACCENT, 600),
-           label(36, 105, NAME, 46, weight=700)]
+           label(36, 105, "GitHub activity", 46, weight=700)]
     art.append(wave())
     art.append(rect(38, 150, 884, 1, "#303950"))
     counts = [len(repos)] + [sum(r[field] for r in repos)
@@ -227,7 +229,10 @@ def overview(repos, day):
                     rect(38+222*i, 346, 12, 12, color, 3),
                     label(59+222*i, 358, f"{brief(lang, 12)}  {n}", 18)])
         x += width
-    return svg(NAME, 388, art)
+    banner, offset = diagram("banner.svg")
+    return svg(NAME, offset + 388, [
+        banner, f'<g transform="translate(0 {offset})">', *art, "</g>"
+    ])
 
 
 def panel(title, rows, slug=None):

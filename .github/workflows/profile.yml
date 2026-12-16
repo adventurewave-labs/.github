@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/**', 'profile/turbo-*-stack.svg', '.github/workflows/profile.yml', 'README.md', 'profile/README.md']
+    paths: ['scripts/**', 'profile/turbo-*-stack.svg', 'profile/banner.svg', '.github/workflows/profile.yml', 'README.md', 'profile/README.md']
 
 permissions:
   contents: read
