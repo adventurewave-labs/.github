@@ -28,6 +28,7 @@ jobs:
       - run: python3 scripts/profile.py
         env:
           GH_TOKEN: ${{ github.token }}
+          PROFILE_COMMITS_90D: ${{ vars.PROFILE_COMMITS_90D }}
   refresh:
     permissions:
       contents: write
@@ -37,9 +38,10 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - run: python3 -B scripts/test_profile.py
-      - name: Render public GitHub data
+      - name: Render public metadata and filtered counts
         env:
           GH_TOKEN: ${{ github.token }}
+          PROFILE_COMMITS_90D: ${{ vars.PROFILE_COMMITS_90D }}
         run: python3 scripts/profile.py
       - name: Publish SVGs only
         shell: bash
