@@ -153,7 +153,7 @@
 <text x="34" y="136" font-size="20" fill="#f6f8ff" font-weight="600" text-anchor="start">turbo-flow</text>
 <text x="402" y="136" font-size="19" fill="#ff9281" font-weight="500" text-anchor="start">v5.4.1</text>
 <text x="637" y="136" font-size="20" fill="#f6f8ff" font-weight="500" text-anchor="end">186</text>
-<text x="718" y="136" font-size="20" fill="#f6f8ff" font-weight="500" text-anchor="end">48</text>
+<text x="718" y="136" font-size="20" fill="#f6f8ff" font-weight="500" text-anchor="end">47</text>
 <rect x="752" y="123" width="111.00" height="10" rx="5" fill="#273248"/>
 <rect x="752" y="123" width="111.00" height="10" rx="5" fill="url(#ink)"/>
 <text x="926" y="136" font-size="20" fill="#f6f8ff" font-weight="500" text-anchor="end">294</text>
